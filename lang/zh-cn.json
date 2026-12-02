@@ -41,6 +41,7 @@
         "MicrosoftTeamsWebhookUrlDeprecatedNoticeTextCustomAlerts": "您的 Microsoft Teams 警报正在使用过时的 Webhook 网址。请按照此%1$s指南%2$s创建一个新网址。",
         "EncryptionFailed": "无法加密 Microsoft Teams 凭据。",
         "EncryptionKeyInvalid": "Microsoft Teams 加密密钥缺失或无效。",
-        "EncryptionOpenSslRequired": "加密或解密 Microsoft Teams 凭据需要 OpenSSL。"
+        "EncryptionOpenSslRequired": "加密或解密 Microsoft Teams 凭据需要 OpenSSL。",
+        "MicrosoftTeamsAlertContent": "由于网站 %2$s 的报表 %4$s 中的指标 %3$s %5$s，已触发 %1$s。"
     }
 }
