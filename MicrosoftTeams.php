@@ -392,7 +392,10 @@ class MicrosoftTeams extends \Piwik\Plugin
         }
 
         $periods = ScheduledReports::getPeriodToFrequency();
-        $subject = Piwik::translate('MicrosoftTeams_PleaseFindYourReport', [$periods[$report['period']], $reportSubject]);
+        $subject = Piwik::translate(
+            'MicrosoftTeams_PleaseFindYourReport',
+            [$periods[$report['period']], $this->escapeTeamsText($reportSubject)]
+        );
         $webhookUrl = $report['parameters'][self::MS_TEAMS_INCOMING_WEBHOOK_URL_PARAMETER];
         $requiredFields = $settings->getRequiredFieldsWithValue();
         $scheduleReportMsTeams = new ScheduleReportMicrosoftTeams($subject, $filename, $contents, $webhookUrl, $requiredFields);
@@ -530,9 +533,24 @@ class MicrosoftTeams extends \Piwik\Plugin
             $settingURL .= 'index.php';
         }
         $settingURL .= '?idSite=' . $alert['idsite'];
-        $siteName = htmlspecialchars($alert['siteName'], ENT_QUOTES);
+        $siteName = $this->escapeTeamsText($alert['siteName']);
         $siteWithLink = "<a href='$settingURL'>$siteName</a>";
-        return Piwik::translate('MicrosoftTeams_MicrosoftTeamsAlertContent', [$alert['name'], $siteWithLink, $metric, $reportName, $this->transformAlertCondition($alert)]);
+        return Piwik::translate('MicrosoftTeams_MicrosoftTeamsAlertContent', [
+            $this->escapeTeamsText($alert['name']),
+            $siteWithLink,
+            $this->escapeTeamsText($metric),
+            $this->escapeTeamsText($reportName),
+            $this->escapeTeamsText($this->transformAlertCondition($alert)),
+        ]);
+    }
+
+    /**
+     * Teams renders the message text as HTML, so text that users can change, such as a website,
+     * goal or alert name, has to be escaped to show up as text instead of markup
+     */
+    private function escapeTeamsText(?string $text): string
+    {
+        return htmlspecialchars((string) $text, ENT_QUOTES);
     }
 
     /**
