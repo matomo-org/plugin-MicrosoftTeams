@@ -1,1 +1,19 @@
-{}
+{
+    "MicrosoftTeams": {
+        "IncomingWebhookRequiredErrorMessage": "A Microsoft Teams webhook URL-címe nem lehet üres.",
+        "IncomingWebhookInvalidErrorMessage": "Érvénytelen Microsoft Teams webhook URL-cím.",
+        "TeamsWebhookUrl": "Microsoft Teams webhook URL-címe",
+        "TeamsChannel": "Microsoft Teams-csatorna",
+        "ClientIdTitle": "Microsoft-ügyfélazonosító",
+        "ClientIdDescription": "Adja meg a Microsoft-ügyfélazonosítót, amely az ügyfélalkalmazás Áttekintés oldalán található. %1$sTovábbi információ%2$s.",
+        "ClientSecretTitle": "Microsoft titkos ügyfélkulcsa",
+        "ClientSecretExpiryDateTitle": "A Microsoft titkos ügyfélkulcsának lejárati dátuma",
+        "ClientSecretExpiryDateDescription": "Nem kötelező. Adja meg a lejárati dátumot YYYY-MM-DD formátumban, hogy értesítést kapjon a lejáratkor.",
+        "ClientSecretDescription": "Adja meg a Microsoft titkos ügyfélkulcsát, amelyet az ügyfélalkalmazás Tanúsítványok és titkos kulcsok oldalán határozott meg. Az ajánlott lejárati idő 24 hónap. %1$sTovábbi információ%2$s.",
+        "TenantIdTitle": "Microsoft-bérlőazonosító",
+        "TenantIdDescription": "Adja meg a Microsoft-bérlőazonosítót, amely az ügyfélalkalmazás Áttekintés oldalán található. %1$sTovábbi információ%2$s.",
+        "TeamIdTitle": "Microsoft Teams-azonosító",
+        "TeamIdDescription": "Adja meg a Microsoft Teams-azonosítót. %1$sTovábbi információ%2$s.",
+        "TeamsEnterYourWebhookUrlText": "Adja meg a Microsoft Teams webhook URL-címét. %1$sTovábbi információ%2$s a webhook URL-címének lekéréséről."
+    }
+}
