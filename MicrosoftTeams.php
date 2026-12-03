@@ -533,15 +533,24 @@ class MicrosoftTeams extends \Piwik\Plugin
             $settingURL .= 'index.php';
         }
         $settingURL .= '?idSite=' . $alert['idsite'];
-        $siteName = $this->escapeTeamsText($alert['siteName']);
+        $siteName = $this->escapeStoredTeamsText($alert['siteName']);
         $siteWithLink = "<a href='$settingURL'>$siteName</a>";
         return Piwik::translate('MicrosoftTeams_MicrosoftTeamsAlertContent', [
-            $this->escapeTeamsText($alert['name']),
+            $this->escapeStoredTeamsText($alert['name']),
             $siteWithLink,
-            $this->escapeTeamsText($metric),
-            $this->escapeTeamsText($reportName),
+            $this->escapeStoredTeamsText($metric),
+            $this->escapeStoredTeamsText($reportName),
             $this->escapeTeamsText($this->transformAlertCondition($alert)),
         ]);
+    }
+
+    /**
+     * Like escapeTeamsText(), for names that Matomo may store sanitized (HTML entity encoded), such as
+     * website or custom report names, which are decoded first so they are not encoded twice
+     */
+    private function escapeStoredTeamsText(?string $text): string
+    {
+        return $this->escapeTeamsText(Common::unsanitizeInputValue($text));
     }
 
     /**

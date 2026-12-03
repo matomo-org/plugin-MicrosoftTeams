@@ -112,6 +112,17 @@ class ScheduledReportsTest extends IntegrationTestCase
         );
     }
 
+    public function testGetAlertMessageDoesNotEncodeStoredNamesTwice()
+    {
+        $microsoftTeams = StaticContainer::get(MicrosoftTeams::class);
+        Fixture::loadAllTranslations();
+        $alert = ['name' => 'Alert', 'siteName' => 'test.com', 'metric_condition' => 'greater_than', 'metric_matched' => '8', 'value_new' => '10', 'value_old' => '2', 'idsite' => 1];
+
+        $message = $microsoftTeams->getAlertMessage($alert, 'Metric &lt;i&gt;M&lt;/i&gt;', 'Sales &amp; Leads');
+
+        $this->assertStringContainsString('as the metric Metric &lt;i&gt;M&lt;/i&gt; in report Sales &amp; Leads is 10', $message);
+    }
+
     public function getAlertData()
     {
         return [
@@ -122,6 +133,7 @@ class ScheduledReportsTest extends IntegrationTestCase
             [['name' => 'Alert5', 'siteName' => 'test.com', 'metric_condition' => 'percentage_decrease_more_than', 'metric_matched' => '5', 'value_new' => '8', 'value_old' => '15', 'idsite' => 1], 'Alert5 has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>test.com</a> as the metric Unique Visitors in report Visits Summary decreased more than 5% from 15 to 8.'],
             [['name' => 'Alert6', 'siteName' => 'test.com', 'metric_condition' => 'percentage_increase_more_than', 'metric_matched' => '5', 'value_new' => '30', 'value_old' => '20', 'idsite' => 1], 'Alert6 has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>test.com</a> as the metric Unique Visitors in report Visits Summary increased more than 5% from 20 to 30.'],
             [['name' => 'Alert7', 'siteName' => 'site A & B', 'metric_condition' => 'percentage_increase_more_than', 'metric_matched' => '5', 'value_new' => '30', 'value_old' => '20', 'idsite' => 1], 'Alert7 has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>site A &amp; B</a> as the metric Unique Visitors in report Visits Summary increased more than 5% from 20 to 30.'],
+            [['name' => 'Alert &lt;b&gt;9&lt;/b&gt;', 'siteName' => 'site A &amp; B', 'metric_condition' => 'greater_than', 'metric_matched' => '8', 'value_new' => '10', 'value_old' => '2', 'idsite' => 1], 'Alert &lt;b&gt;9&lt;/b&gt; has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>site A &amp; B</a> as the metric Unique Visitors in report Visits Summary is 10 which is greater than 8.'],
             [['name' => 'Alert <b>8</b>', 'siteName' => 'test.com', 'metric_condition' => 'greater_than', 'metric_matched' => '8', 'value_new' => '10', 'value_old' => '2', 'idsite' => 1], 'Alert &lt;b&gt;8&lt;/b&gt; has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>test.com</a> as the metric Unique Visitors in report Visits Summary is 10 which is greater than 8.'],
         ];
     }
