@@ -98,6 +98,31 @@ class ScheduledReportsTest extends IntegrationTestCase
         $this->assertSame($expectedMessage, $microsoftTeams->getAlertMessage($alert, 'Unique Visitors', 'Visits Summary'));
     }
 
+    public function testGetAlertMessageEscapesTheMetricAndReportName()
+    {
+        $microsoftTeams = StaticContainer::get(MicrosoftTeams::class);
+        Fixture::loadAllTranslations();
+        $alert = ['name' => 'Alert', 'siteName' => 'test.com', 'metric_condition' => 'greater_than', 'metric_matched' => '8', 'value_new' => '10', 'value_old' => '2', 'idsite' => 1];
+
+        $message = $microsoftTeams->getAlertMessage($alert, "Metric <i>M</i>", "Goal <a href='https://example.com'>G</a> & co");
+
+        $this->assertStringContainsString(
+            "as the metric Metric &lt;i&gt;M&lt;/i&gt; in report Goal &lt;a href=&#039;https://example.com&#039;&gt;G&lt;/a&gt; &amp; co is 10",
+            $message
+        );
+    }
+
+    public function testGetAlertMessageDoesNotEncodeStoredNamesTwice()
+    {
+        $microsoftTeams = StaticContainer::get(MicrosoftTeams::class);
+        Fixture::loadAllTranslations();
+        $alert = ['name' => 'Alert', 'siteName' => 'test.com', 'metric_condition' => 'greater_than', 'metric_matched' => '8', 'value_new' => '10', 'value_old' => '2', 'idsite' => 1];
+
+        $message = $microsoftTeams->getAlertMessage($alert, 'Metric &lt;i&gt;M&lt;/i&gt;', 'Sales &amp; Leads');
+
+        $this->assertStringContainsString('as the metric Metric &lt;i&gt;M&lt;/i&gt; in report Sales &amp; Leads is 10', $message);
+    }
+
     public function getAlertData()
     {
         return [
@@ -108,6 +133,8 @@ class ScheduledReportsTest extends IntegrationTestCase
             [['name' => 'Alert5', 'siteName' => 'test.com', 'metric_condition' => 'percentage_decrease_more_than', 'metric_matched' => '5', 'value_new' => '8', 'value_old' => '15', 'idsite' => 1], 'Alert5 has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>test.com</a> as the metric Unique Visitors in report Visits Summary decreased more than 5% from 15 to 8.'],
             [['name' => 'Alert6', 'siteName' => 'test.com', 'metric_condition' => 'percentage_increase_more_than', 'metric_matched' => '5', 'value_new' => '30', 'value_old' => '20', 'idsite' => 1], 'Alert6 has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>test.com</a> as the metric Unique Visitors in report Visits Summary increased more than 5% from 20 to 30.'],
             [['name' => 'Alert7', 'siteName' => 'site A & B', 'metric_condition' => 'percentage_increase_more_than', 'metric_matched' => '5', 'value_new' => '30', 'value_old' => '20', 'idsite' => 1], 'Alert7 has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>site A &amp; B</a> as the metric Unique Visitors in report Visits Summary increased more than 5% from 20 to 30.'],
+            [['name' => 'Alert &lt;b&gt;9&lt;/b&gt;', 'siteName' => 'site A &amp; B', 'metric_condition' => 'greater_than', 'metric_matched' => '8', 'value_new' => '10', 'value_old' => '2', 'idsite' => 1], 'Alert &lt;b&gt;9&lt;/b&gt; has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>site A &amp; B</a> as the metric Unique Visitors in report Visits Summary is 10 which is greater than 8.'],
+            [['name' => 'Alert <b>8</b>', 'siteName' => 'test.com', 'metric_condition' => 'greater_than', 'metric_matched' => '8', 'value_new' => '10', 'value_old' => '2', 'idsite' => 1], 'Alert &lt;b&gt;8&lt;/b&gt; has been triggered for website <a href=\'http://localhost/tests/PHPUnit/proxy/index.php?idSite=1\'>test.com</a> as the metric Unique Visitors in report Visits Summary is 10 which is greater than 8.'],
         ];
     }
 
@@ -364,6 +391,54 @@ class ScheduledReportsTest extends IntegrationTestCase
         $settings->clientSecret->setValue('clientSecret');
         $settings->tenantID->setValue('tenantID');
         $settings->teamID->setValue('teamID');
+    }
+
+    public function testSendReportEscapesTheReportSubjectInTheTeamsMessage()
+    {
+        $this->setRequiredFields();
+        Fixture::loadAllTranslations();
+
+        $webhookBodies = [];
+        Piwik::addAction('Http.sendHttpRequest', function ($url, $params, &$response, &$status) use (&$webhookBodies) {
+            $status = 200;
+            if (strpos($url, 'login.microsoftonline.com') !== false) {
+                $response = json_encode(['access_token' => 'token']);
+            } elseif (strpos($url, '/sites/root') !== false) {
+                $response = json_encode(['id' => 'siteID']);
+            } elseif (strpos($url, '/drives/driveID/') !== false) {
+                $response = json_encode(['webUrl' => 'https://files.example.com/report.pdf']);
+            } elseif (strpos($url, '/drives') !== false) {
+                $response = json_encode(['value' => [['id' => 'driveID']]]);
+            } else {
+                $webhookBodies[] = $params['body'];
+                $response = '1';
+            }
+        });
+
+        $report = [
+            'idreport' => 1,
+            'period' => 'day',
+            'parameters' => [MicrosoftTeams::MS_TEAMS_INCOMING_WEBHOOK_URL_PARAMETER => 'https://webhook.example.com/hook'],
+        ];
+        StaticContainer::get(MicrosoftTeams::class)->sendReport(
+            'teams',
+            $report,
+            'contents',
+            'report.pdf',
+            'prettyDate',
+            "Site <b>A</b> & 'B'",
+            'reportTitle',
+            [],
+            null,
+            true
+        );
+
+        $this->assertCount(1, $webhookBodies);
+        $this->assertSame(
+            "Here is your Daily report for Site &lt;b&gt;A&lt;/b&gt; &amp; &#039;B&#039;."
+            . "<br><a href='https://files.example.com/report.pdf'>report.pdf</a>",
+            json_decode($webhookBodies[0], true)['text']
+        );
     }
 
     public function provideContainerConfig()
