@@ -1,6 +1,6 @@
 ## Changelog
 
-6.0.6
+6.0.6 - 2026-12-07
 - Updated translations
 - Escaped the website name in Microsoft Teams scheduled report messages, and the alert, metric and report names in Microsoft Teams alert messages
 
