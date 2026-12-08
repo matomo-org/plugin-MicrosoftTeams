@@ -39,6 +39,9 @@
         "PleaseFindYourReport": "Berikut adalah laporan %1$s Anda untuk %2$s.",
         "MicrosoftTeamsAlertContent": "%1$s telah dipicu untuk situs web %2$s karena metrik %3$s dalam laporan %4$s %5$s.",
         "MicrosoftTeamsWebhookUrlDeprecatedNoticeText": "Laporan Microsoft Teams Anda menggunakan URL webhook yang sudah usang. Ikuti %1$spanduan%2$s ini untuk membuat yang baru.",
-        "MicrosoftTeamsWebhookUrlDeprecatedNoticeTextCustomAlerts": "Peringatan Microsoft Teams Anda menggunakan URL webhook yang sudah usang. Ikuti %1$spanduan%2$s ini untuk membuat yang baru."
+        "MicrosoftTeamsWebhookUrlDeprecatedNoticeTextCustomAlerts": "Peringatan Microsoft Teams Anda menggunakan URL webhook yang sudah usang. Ikuti %1$spanduan%2$s ini untuk membuat yang baru.",
+        "EncryptionFailed": "Gagal mengenkripsi kredensial Microsoft Teams.",
+        "EncryptionKeyInvalid": "Kunci enkripsi Microsoft Teams tidak ada atau tidak valid.",
+        "EncryptionOpenSslRequired": "OpenSSL diperlukan untuk mengenkripsi atau mendekripsi kredensial Microsoft Teams."
     }
 }
