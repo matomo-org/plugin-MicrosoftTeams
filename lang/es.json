@@ -1,7 +1,7 @@
 {
     "MicrosoftTeams": {
-        "IncomingWebhookRequiredErrorMessage": "La URL del webhook de Microsoft Teams no puede estar vacía.",
-        "IncomingWebhookInvalidErrorMessage": "URL del webhook de Microsoft Teams no válida.",
+        "IncomingWebhookRequiredErrorMessage": "La Url del webhook de Microsoft Teams no puede estar vacía.",
+        "IncomingWebhookInvalidErrorMessage": "Url del webhook de Microsoft Teams no válida.",
         "TeamsWebhookUrl": "URL del webhook de Microsoft Teams",
         "TeamsChannel": "Canal de Microsoft Teams",
         "ClientIdTitle": "ID de cliente de Microsoft",
