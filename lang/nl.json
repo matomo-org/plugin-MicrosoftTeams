@@ -32,6 +32,16 @@
         "PleaseFindYourReport": "Hier is uw %1$s rapport voor %2$s.",
         "MicrosoftTeamsAlertContent": "%1$s is geactiveerd voor %2$s als meetwaarde %3$s in het rapport %4$s %5$s.",
         "MicrosoftTeamsWebhookUrlDeprecatedNoticeText": "Uw Microsoft Teams rapport gebruikt een verouderde webhook-URL. Volg deze %1$shandleiding%2$s om een nieuwe aan te maken.",
-        "MicrosoftTeamsWebhookUrlDeprecatedNoticeTextCustomAlerts": "Uw Microsoft Teams melding gebruikt een verouderde webhook-URL. Volg deze %1$shandleiding%2$s om een nieuwe aan te maken."
+        "MicrosoftTeamsWebhookUrlDeprecatedNoticeTextCustomAlerts": "Uw Microsoft Teams melding gebruikt een verouderde webhook-URL. Volg deze %1$shandleiding%2$s om een nieuwe aan te maken.",
+        "ClientIdTitle": "Microsoft Client ID",
+        "ClientIdDescription": "Voer uw Microsoft Client ID in, te vinden op de overzichtspagina (Overview) van de clientapplicatie. %1$sMeer informatie%2$s.",
+        "ClientSecretTitle": "Microsoft Client Secret",
+        "ClientSecretExpiryDateTitle": "Vervaldatum Microsoft Client Secret",
+        "ClientSecretDescription": "Voer uw Microsoft Client Secret in, gedefinieerd op de pagina Certificates and secrets van de clientapplicatie. Aanbevolen geldigheidsduur is 24 maanden. %1$sMeer informatie%2$s.",
+        "TenantIdTitle": "Microsoft Tenant ID",
+        "TenantIdDescription": "Voer uw Microsoft Tenant ID in, te vinden op de overzichtspagina (Overview) van de clientapplicatie. %1$sMeer informatie%2$s.",
+        "TeamIdTitle": "Microsoft Teams ID",
+        "EncryptionFailed": "Het versleutelen van de Microsoft Teams-inloggegevens is mislukt.",
+        "EncryptionOpenSslRequired": "OpenSSL is vereist om Microsoft Teams-inloggegevens te versleutelen of te ontsleutelen."
     }
 }
