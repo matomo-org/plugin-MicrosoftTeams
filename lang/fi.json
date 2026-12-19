@@ -37,6 +37,11 @@
         "MicrosoftTeamsWebhookUrlDeprecatedNoticeTextCustomAlerts": "Microsoft Teams -hälytyksesi käyttää vanhentunutta webhookin URL-osoitetta. Luo uusi tämän %1$soppaan%2$s avulla.",
         "EncryptionFailed": "Microsoft Teamsin tunnistetietojen salaaminen epäonnistui.",
         "EncryptionKeyInvalid": "Microsoft Teamsin salausavain puuttuu tai on virheellinen.",
-        "EncryptionOpenSslRequired": "Microsoft Teamsin tunnistetietojen salaamiseen tai salauksen purkamiseen tarvitaan OpenSSL."
+        "EncryptionOpenSslRequired": "Microsoft Teamsin tunnistetietojen salaamiseen tai salauksen purkamiseen tarvitaan OpenSSL.",
+        "ClientIdDescription": "Syötä Microsoft-asiakastunnuksesi (Client ID), jonka löydät asiakassovelluksen Overview-sivulta. %1$sLue lisää%2$s.",
+        "ClientSecretDescription": "Syötä Microsoft-asiakassalaisuutesi (Client Secret), joka on määritetty asiakassovelluksen Certificates and secrets -sivulla. Suositeltu voimassaoloaika on 24 kuukautta. %1$sLue lisää%2$s.",
+        "TenantIdDescription": "Syötä Microsoft-vuokraajan tunnuksesi (Tenant ID), jonka löydät asiakassovelluksen Overview-sivulta. %1$sLue lisää%2$s.",
+        "PleaseFindYourReport": "Tässä on raporttisi %1$s ajanjaksolta %2$s.",
+        "MicrosoftTeamsAlertContent": "Hälytys %1$s on lauennut sivustolla %2$s, koska raportin %4$s mittari %3$s %5$s."
     }
 }
